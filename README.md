@@ -52,7 +52,7 @@ Frotz runs in an Emacs terminal buffer, which is automatically closed when the i
 
 It can be loaded with `(require 'zmachine)`, or:
 
-``` elisp
+```elisp
 (use-package zmachine
 :ensure nil
 :commands (zmachine
@@ -60,7 +60,7 @@ zmachine-list-games
 zmachine-update-catalogue)
 :bind ("C-c g" . zmachine-list-games)
 :custom
-(zmachine-directories '("~/Documents/Games/Infocom")))
+(zmachine-directories '("~/Documents/Games/Infocom"))
 ```
 
 ### Babel
@@ -78,6 +78,29 @@ The optional `babel-get` utility is not required.
 ### Python
 
 Python 3 is required only for catalogue updates. The included `merge-ifiction.py` script combines retrieved iFiction records with the local catalogue.
+
+
+### Supporting files
+
+The distribution includes two supporting files:
+
+- `merge-ifiction.py` --- Python script for merging bibliographic records.
+- `babel.ifiction` --- Initial iFiction metadata catalogue.
+
+By default, `zmachine-directory` is `~/Documents/Games`.
+
+Copy both files there:
+
+```sh
+mkdir -p ~/Documents/Games
+cp babel.ifiction merge-ifiction.py ~/Documents/Games/
+```
+
+Story files may be stored in separate directories, specified through `zmachine-directories`.
+
+The location of the metadata catalogue can be changed through `zmachine-catalogue`. The Python script is located using `zmachine-directory`.
+
+Python 3 is required only when updating the catalogue using `M-x zmachine-update-catalogue`.
 
 ## Getting started
 
