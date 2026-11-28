@@ -124,6 +124,18 @@ Alternatively, run `M-x zmachine` to select a story through Emacs completion.
 
 Run `M-x zmachine-update-catalogue` to retrieve missing bibliographic records from IFDB.
 
+### Bibliographic metadata and attribution
+
+The included `babel.ifiction` file is a collection of bibliographic records in the iFiction XML format defined by the [Treaty of Babel](https://babel.ifarchive.org/).
+
+The catalogue includes metadata obtained from the [Interactive Fiction Database](https://ifdb.org/) (IFDB), whose user-contributed bibliographic content is licensed under [Creative Commons Attribution 3.0 United States](https://creativecommons.org/licenses/by/3.0/us/).
+
+Metadata obtained from the Interactive Fiction Archive may be subject to different terms, including Creative Commons Attribution 4.0 International.
+
+The catalogue has been assembled and supplemented for use with `zmachine.el`. Original source attribution and applicable third-party rights are retained. The GPL licence covering the software does not supersede the rights attached to individual bibliographic records.
+
+No interactive-fiction story files are included in this distribution.
+
 ## Licence
 
 This software is distributed under the GNU General Public License, version 3 or later. See [LICENSE](LICENSE).
