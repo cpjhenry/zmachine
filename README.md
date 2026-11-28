@@ -35,7 +35,7 @@ Frotz runs in an Emacs terminal buffer, which is automatically closed when the i
 - `q` --- Close the catalogue.
 
 ## Running games
-C-c C-q --- Terminate Frotz and close the game buffer.
+`C-c C-q` --- Terminate Frotz and close the game buffer.
 
 ## Configuration
 - `zmachine-directory` --- Base directory for game metadata.
