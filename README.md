@@ -17,10 +17,10 @@ Bibliographic descriptions are formatted for display, decoding common HTML entit
 Frotz runs in an Emacs terminal buffer, which is automatically closed when the interpreter exits. Saved games use the Quetzal format and are stored in per-game directories, optionally shared through iCloud Drive with Frotz on iPadOS.
 
 ## Requirements
-- Frotz, for playing games
-- Babel, for identifying story files
-- Python 3, for catalogue maintenance
-- merge-ifiction.py, for merging iFiction records
+- `Frotz`, for playing games
+- `Babel`, for identifying story files
+- `Python 3`, for catalogue maintenance
+- `merge-ifiction.py`, for merging iFiction records
 
 ## Commands
 - `zmachine` --- Select and play a game.
