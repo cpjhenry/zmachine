@@ -17,10 +17,11 @@ Bibliographic descriptions are formatted for display, decoding common HTML entit
 Frotz runs in an Emacs terminal buffer, which is automatically closed when the interpreter exits. Saved games use the Quetzal format and are stored in per-game directories, optionally shared through iCloud Drive with Frotz on iPadOS.
 
 ## Requirements
-- `Frotz`, for playing games
-- `Babel`, for identifying story files
-- `Python 3`, for catalogue maintenance
-- `merge-ifiction.py`, for merging iFiction records
+- `frotz`, for playing games
+- `babel`, for identifying story files
+- `python3`, for catalogue maintenance
+
+The distribution includes `merge-ifiction.py` and an initial `babel.ifiction` metadata catalogue.
 
 ## Commands
 - `zmachine` --- Select and play a game.
@@ -48,19 +49,19 @@ Frotz runs in an Emacs terminal buffer, which is automatically closed when the i
 
 ## Installation
 
-`zmachine.el` should be placed in your Emacs load-path.
+`zmachine.el` should be placed in your Emacs `load-path`.
 
 It can be loaded with `(require 'zmachine)`, or:
 
 ```elisp
 (use-package zmachine
-:ensure nil
-:commands (zmachine
-zmachine-list-games
-zmachine-update-catalogue)
-:bind ("C-c g" . zmachine-list-games)
-:custom
-(zmachine-directories '("~/Documents/Games/Infocom"))
+  :ensure nil
+  :commands (zmachine
+             zmachine-list-games
+			 zmachine-update-catalogue)
+  :bind ("C-c g" . zmachine-list-games)
+  :custom
+  (zmachine-directories '("~/Documents/Games/Infocom")))
 ```
 
 ### Babel
@@ -75,10 +76,23 @@ Compile Babel for your platform and place the `babel` executable somewhere in yo
 
 The optional `babel-get` utility is not required.
 
+### Frotz
+
+Z-Machine uses the command-line version of Frotz to run interactive-fiction games within an Emacs terminal buffer.
+
+On macOS, Frotz can be installed using [Homebrew](https://brew.sh/):
+
+```sh
+brew install frotz
+```
+
+The `frotz` executable must be available in your PATH.
+
+For other platforms, see the [Frotz project](https://davidgriffith.gitlab.io/frotz/).
+
 ### Python
 
-Python 3 is required only for catalogue updates. The included `merge-ifiction.py` script combines retrieved iFiction records with the local catalogue.
-
+Python 3 is required for catalogue maintenance. The included `merge-ifiction.py` script combines retrieved iFiction records with the local catalogue.
 
 ### Supporting files
 
@@ -100,8 +114,6 @@ Story files may be stored in separate directories, specified through `zmachine-d
 
 The location of the metadata catalogue can be changed through `zmachine-catalogue`. The Python script is located using `zmachine-directory`.
 
-Python 3 is required only when updating the catalogue using `M-x zmachine-update-catalogue`.
-
 ## Getting started
 
 Run `M-x zmachine-list-games` to browse the catalogue.
@@ -111,3 +123,7 @@ Press `RET` to play a selected game, or `i` to display its bibliographic informa
 Alternatively, run `M-x zmachine` to select a story through Emacs completion.
 
 Run `M-x zmachine-update-catalogue` to retrieve missing bibliographic records from IFDB.
+
+## Licence
+
+This software is distributed under the GNU General Public License, version 3 or later. See [LICENSE](LICENSE).

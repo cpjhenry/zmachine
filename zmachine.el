@@ -131,10 +131,11 @@ When nil, sort games bibliographically by title within each directory."
   :type 'boolean
   :group 'zmachine)
 
-(defvar zmachine-save-directory
-  (expand-file-name
-   "~/Library/Mobile Documents/iCloud~com~flippencorp~frotz/Documents/Saves/")
-  "Directory for Quetzal saves shared with Frotz on iPadOS.")
+(defcustom zmachine-save-directory
+  (expand-file-name "Saves/" zmachine-directory)
+  "Base directory for per-game Quetzal save files."
+  :type 'directory
+  :group 'zmachine)
 
 (defun zmachine--save-directory (file)
   "Return the iCloud save directory for story FILE.
@@ -530,9 +531,11 @@ Return non-nil only if the response contains a matching record."
             (with-current-buffer report
               (insert "\nMerging catalogue...\n"))
             (let ((status
-                   (apply #'process-file
-                          "python3" nil report nil
-                          script (reverse downloads))))
+		   (apply #'process-file
+			  "python3" nil report nil
+			  script "--catalogue"
+			  (expand-file-name zmachine-catalogue)
+			  (reverse downloads))))
               (unless (and (integerp status) (zerop status))
                 (error "Catalogue merge failed; see %s"
                        (buffer-name report)))))
@@ -762,4 +765,5 @@ Return non-nil only if the response contains a matching record."
 ;;; zmachine.el ends here
 
 ; LocalWords:  zmachine py xdigit ZMachine nMerging nStory nRecords
-; LocalWords:  nUnresolved firstpublished br nDescription
+; LocalWords:  nUnresolved firstpublished br nDescription apos lt
+; LocalWords:  seriesnumber
